@@ -23,6 +23,9 @@ Bug fixes:
 * ``\T sql-insert`` and ``sql-update`` quote the schema and the table apart:
   ``public.people`` gives ``"public"."people"`` instead of the single
   identifier ``"public.people"`` (upstream #1669, by Jay Hemnani).
+* The casing file and the log file are read and written as UTF-8 instead of
+  the locale encoding, which broke non-ASCII identifiers and queries on
+  Windows (upstream #1667, by Alex Castillo González).
 
 Internal:
 ---------

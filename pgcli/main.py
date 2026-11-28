@@ -1094,7 +1094,7 @@ class PGCli:
                     file_mode = "w"
             # Before the handler creates it with the umask default.
             ensure_private_file(expanded_log_path)
-            handler = logging.FileHandler(expanded_log_path, mode=file_mode)
+            handler = logging.FileHandler(expanded_log_path, mode=file_mode, encoding="utf-8")
 
         level_map = {
             "CRITICAL": logging.CRITICAL,
