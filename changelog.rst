@@ -20,6 +20,9 @@ Bug fixes:
 * ``\T sql-insert`` and ``sql-update`` double the single quotes inside values,
   so ``O'Brien`` gives ``'O''Brien'`` instead of broken SQL (upstream #1668,
   by Jay Hemnani).
+* ``\T sql-insert`` and ``sql-update`` quote the schema and the table apart:
+  ``public.people`` gives ``"public"."people"`` instead of the single
+  identifier ``"public.people"`` (upstream #1669, by Jay Hemnani).
 
 Internal:
 ---------
