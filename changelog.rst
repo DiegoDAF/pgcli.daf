@@ -17,6 +17,9 @@ Bug fixes:
 * Completion treats the tables of a comma-separated ``FROM`` list like a single
   table, so upper-case names are folded: ``select  from USERS, ORDERS`` offered
   no columns (upstream #1662, by Lee Sang Gyu).
+* ``\T sql-insert`` and ``sql-update`` double the single quotes inside values,
+  so ``O'Brien`` gives ``'O''Brien'`` instead of broken SQL (upstream #1668,
+  by Jay Hemnani).
 
 Internal:
 ---------
