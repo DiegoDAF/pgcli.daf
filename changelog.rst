@@ -39,6 +39,9 @@ Bug fixes:
   ``$PGSYSCONFDIR/pg_service.conf`` if the service is not there. The fork read
   ``$PGSYSCONFDIR/.pg_service.conf`` (with a dot) instead of the user's file,
   and never fell back to the system one (upstream #1658, by Wei-Lun Li).
+* Completion recognizes CTEs declared with ``with recursive``, which were not
+  taken as CTEs at all, so neither the CTE nor its columns were suggested
+  (upstream #1670, by adityajai119).
 
 Internal:
 ---------
