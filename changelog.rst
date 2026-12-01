@@ -42,6 +42,9 @@ Bug fixes:
 * Completion recognizes CTEs declared with ``with recursive``, which were not
   taken as CTEs at all, so neither the CTE nor its columns were suggested
   (upstream #1670, by adityajai119).
+* Completion offers the column names a CTE declares, as in
+  ``with t(a, b) as (select x, y from z)``, instead of the ones of its query
+  (upstream #1671, by adityajai119).
 
 Internal:
 ---------
