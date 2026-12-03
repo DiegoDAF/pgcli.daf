@@ -1,15 +1,20 @@
 Upcoming
 ==============
 
-### UPSTREAM AL 2026-11-24 (original/main sigue en dc9ce944, nada mergeado desde el 04/11)
+### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
+- [ ] Terceros nuevos con bugs que el fork TAMBIEN tiene (verificado en el codigo del fork):
+      #1667 (casing file y log sin encoding="utf-8"), #1668 (sql-insert/sql-update no duplica la
+      comilla simple: O'Brien da SQL roto), #1669 (sql-insert/update cita "schema.tabla" como un
+      solo identificador). Traer cuando mergeen, o cherry-pick antes si Diego dice
+- [ ] #1664: Irina pidio (28/11) no atar format_arrays a floatfmt; el autor lo hizo en acf3e305
+      (format_arrays siempre al final de los preprocessors). El fork lo resolvio distinto (1928b56e):
+      cuando mergeen, alinear format_output a esa forma (conflicto esperado ahi)
+- [ ] #1631 (passwords literales en service files): solo merge de main el 28/11, nada nuevo
+
+### UPSTREAM AL 2026-11-24
 - [ ] Terceros probados el 2026-11-26 contra PG 18: #1661 (\sf con colores) anda, \o y pipe sin
       escapes; #1665 (--env-file, dotenv) anda en smoke. Comentarios escritos, sin publicar (son
       features; Diego decide). #1663 (SSL de pg_service.conf): el fork ya pasa todos los params (#1474)
-- [ ] Propuesta de flujo de PRs: Irina (17/11) prefiere una seccion "Before opening a PR" en
-      CONTRIBUTING.rst (buscar issue/PR existente, comentar ahi, linkear si igual abris otro), sin
-      gate de aprobacion (tiene ~2h por semana). Damien de acuerdo, sin bot. Nosotros ofrecimos
-      redactarla. PR dbcli/pgcli#1666 (rama upstream/contributing-before-pr, 177b8551 sobre original/main
-      dc9ce944): Diego lo paso a ready el 24/11, CI verde 7/7. Esperando review
 
 ### UPSTREAM AL 2026-11-10
 - [ ] #1658 (service files como libpq, tercero): sumo nuestras dos sugerencias. Traer cuando mergeen
@@ -374,6 +379,14 @@ Upcoming
       fallback dsn->host sin documentar, thread de refresh sin try/except (pierde callback +
       fuga de conexion en modo 2-conexiones), auto-reconnect con _conn_params viejos sin
       re-evaluar el tunel, SQL_ASCII muestra bytes como repr
+
+2026-12-03
+===================
+- [x] Puesta al dia: #1666 (CONTRIBUTING "Before Opening a Pull Request") MERGEADO el 28/11 como
+      8b3b281f, autores limpios (solo Diego). Mergeado en el fork (1480f733, conflicto solo en el
+      changelog: entrada nueva en Upcoming/Internal)
+- [x] Sin respuestas en nuestros comentarios del 26/11 (#1204, #1392, #1422, #1607, #1636, #1662);
+      nuestros PRs sin cambios (#1649 y #1657 ready, el resto draft)
 
 2026-11-26
 ===================
