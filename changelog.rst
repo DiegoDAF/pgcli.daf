@@ -26,6 +26,10 @@ Bug fixes:
 * The casing file and the log file are read and written as UTF-8 instead of
   the locale encoding, which broke non-ASCII identifiers and queries on
   Windows (upstream #1667, by Alex Castillo González).
+* ``\ef`` selects an overloaded function by its argument types, as psql does:
+  ``\ef public.example(text, double precision)`` opened nothing, and an
+  ambiguous bare name said the function did not exist instead of PostgreSQL's
+  "more than one function named" (upstream #1673, by Boulea7).
 
 Internal:
 ---------
