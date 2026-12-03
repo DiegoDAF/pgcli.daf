@@ -391,6 +391,9 @@ Upcoming
       0 skipped, 1 xfailed (sqlparse, conocido); ruff y mypy limpios. E2E: `\T sql-insert` de
       s1.people con O'Brien vuelve a correr en PG 18; la salida vieja da `relation "s1.people" does
       not exist` y `syntax error at or near "Brien"`
+- [x] CI del fork rojo en 0424c92a y 784ee915: el merge 1480f733 corto el subrayado del titulo 4.7.4
+      del changelog (el script tomo el final del subrayado como separador del conflicto) y
+      `tox -e rest` fallo. Arreglado en ef44bf5b: CI verde 7/7 + CodeQL
 
 2026-11-26
 ===================
