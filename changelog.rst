@@ -18,6 +18,13 @@ Bug fixes:
   table, so upper-case names are folded: ``select  from USERS, ORDERS`` offered
   no columns (upstream #1662, by Lee Sang Gyu).
 
+Internal:
+---------
+
+* Development guide: a "Before Opening a Pull Request" section asks to look
+  for existing issues and PRs first, with a matching item in the pull request
+  checklist (upstream #1666).
+
 4.7.5 (2026-11-24) - upstream: 4.7.1
 ====================================
 
@@ -40,8 +47,7 @@ Bug fixes:
   (upstream #1656, by Wei-Lun Li).
 
 4.7.4 (2026-10-29) - upstream: 4.7.1
-====================================
-
+=============================
 Features:
 ---------
 
