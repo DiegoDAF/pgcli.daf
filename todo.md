@@ -2,10 +2,7 @@ Upcoming
 ==============
 
 ### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
-- [ ] Terceros nuevos con bugs que el fork TAMBIEN tiene (verificado en el codigo del fork):
-      #1667 (casing file y log sin encoding="utf-8"), #1668 (sql-insert/sql-update no duplica la
-      comilla simple: O'Brien da SQL roto), #1669 (sql-insert/update cita "schema.tabla" como un
-      solo identificador). Traer cuando mergeen, o cherry-pick antes si Diego dice
+- [ ] Comentarios de 2 lineas para #1667, #1668, #1669 escritos, sin publicar (Diego decide)
 - [ ] #1664: Irina pidio (28/11) no atar format_arrays a floatfmt; el autor lo hizo en acf3e305
       (format_arrays siempre al final de los preprocessors). El fork lo resolvio distinto (1928b56e):
       cuando mergeen, alinear format_output a esa forma (conflicto esperado ahi)
@@ -387,6 +384,13 @@ Upcoming
       changelog: entrada nueva en Upcoming/Internal)
 - [x] Sin respuestas en nuestros comentarios del 26/11 (#1204, #1392, #1422, #1607, #1636, #1662);
       nuestros PRs sin cambios (#1649 y #1657 ready, el resto draft)
+- [x] Traidos al fork (Diego: "trae los tres"), un commit por PR con su autor: #1668 b5dab845
+      (comilla simple duplicada en sql-insert/update), #1669 6bb7a586 ("schema"."tabla"), #1667
+      559be5dd (casing file y log en UTF-8; en el fork el FileHandler lleva mode=file_mode y el
+      encoding). Los 5 tests nuevos fallan sin los fixes. Suite contra PG 18 scram: 4103 passed,
+      0 skipped, 1 xfailed (sqlparse, conocido); ruff y mypy limpios. E2E: `\T sql-insert` de
+      s1.people con O'Brien vuelve a correr en PG 18; la salida vieja da `relation "s1.people" does
+      not exist` y `syntax error at or near "Brien"`
 
 2026-11-26
 ===================
