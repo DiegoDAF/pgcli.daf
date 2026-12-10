@@ -5,7 +5,7 @@ Upcoming
 - [ ] #1608 (Ctrl-U/Ctrl-Y en vi): un tercero explico que en vi se pega con Esc + p; nada nuestro
 
 ### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
-- [ ] Comentario de #1667 sin publicar (#1668 y #1669 los publico Diego el 03/12)
+- [ ] Comentario de #1667 reescrito el 10/12 con la reproduccion real (locale ASCII), sin publicar
 - [ ] #1664: Irina pidio (28/11) no atar format_arrays a floatfmt; el autor lo hizo en acf3e305
       (format_arrays siempre al final de los preprocessors). El fork lo resolvio distinto (1928b56e):
       cuando mergeen, alinear format_output a esa forma (conflicto esperado ahi)
@@ -393,6 +393,18 @@ Upcoming
 - [x] Build de main bcfe2c96 (codigo 7acac4defca654d0) instalada en las cinco maquinas (Diego: "compila y
       distribui"), verificada por hash. Trajo psycopg 3.3.10 y cli_helpers 2.15.7: suite re-corrida con
       esas versiones, 4104 passed
+- [x] #1651 y #1657 puestos al dia con original/main 8b3b281f (merges ef4e59b2 y 3cccd20a, sin
+      conflictos, autores limpios). Diego: #1651 a ready cuando el CI de upstream quede verde
+- [x] #1667 reproducido en Linux: con LC_ALL=C PYTHONUTF8=0 el log de main pierde la linea del error
+      (`--- Logging error --- UnicodeEncodeError`); con el PR queda escrita
+- [x] CI de upstream ROJO en #1651 (ef4e59b2, py3.11) y #1657 (3cccd20a, py3.13): "Install pgbouncer" da
+      404 en libevent (imagen ubuntu-26.04 20261129, listas de apt viejas; upstream hace `apt install`
+      sin `apt-get update`). Mismo caso que el fork en octubre; la rama `upstream/ci-apt-update`
+      (9dcaecb3, una linea) mergea limpio con main. En octubre Diego dijo "nada a upstream": preguntar
+- [x] Diego: "si, manda el pr de una linea". dbcli/pgcli#1674 (DRAFT) desde `upstream/ci-apt-update`,
+      rehecha sobre original/main 8b3b281f (e6de86c9: `apt-get update` + entrada Internal en el changelog),
+      autores limpios. CI verde 7/7 (e6de86c9) -> READY el 10/12. Cuando mergeen: re-sincronizar
+      #1651/#1657 (su CI usa el ci.yml de su propia rama), #1651 a ready y mandar los mensajes
 
 2026-12-03
 ===================
