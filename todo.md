@@ -390,6 +390,9 @@ Upcoming
       re-raise de AmbiguousFunction va antes del except de #1392. El test nuevo falla sin el fix;
       suite contra PG 18: 4104 passed, 0 skipped, 1 xfailed; mypy y ruff 0.17.6 limpios. E2E con
       pexpect y editor falso: cada firma abre su sobrecarga, el ambiguo da "more than one function named"
+- [x] Build de main bcfe2c96 (codigo 7acac4defca654d0) instalada en las cinco maquinas (Diego: "compila y
+      distribui"), verificada por hash. Trajo psycopg 3.3.10 y cli_helpers 2.15.7: suite re-corrida con
+      esas versiones, 4104 passed
 
 2026-12-03
 ===================
