@@ -1,8 +1,15 @@
 Upcoming
 ==============
 
+### UPSTREAM AL 2026-12-10 (original/main sigue en 8b3b281f, nada mergeado desde el 28/11)
+- [ ] #1672/#1673 (Boulea7): `\ef` con firma para funciones sobrecargadas (regprocedure si termina en
+      `)`, spec entero en vez de `split()[1]`, AmbiguousFunction visible). El fork tiene el bug:
+      `public.example(integer)` y el nombre ambiguo dan "does not exist". Traer cuando mergeen
+      (en el fork function_definition tiene el except de #1392: el re-raise va antes)
+- [ ] #1608 (Ctrl-U/Ctrl-Y en vi): un tercero explico que en vi se pega con Esc + p; nada nuestro
+
 ### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
-- [ ] Comentarios de 2 lineas para #1667, #1668, #1669 escritos, sin publicar (Diego decide)
+- [ ] Comentario de #1667 sin publicar (#1668 y #1669 los publico Diego el 03/12)
 - [ ] #1664: Irina pidio (28/11) no atar format_arrays a floatfmt; el autor lo hizo en acf3e305
       (format_arrays siempre al final de los preprocessors). El fork lo resolvio distinto (1928b56e):
       cuando mergeen, alinear format_output a esa forma (conflicto esperado ahi)
@@ -376,6 +383,12 @@ Upcoming
       fallback dsn->host sin documentar, thread de refresh sin try/except (pierde callback +
       fuga de conexion en modo 2-conexiones), auto-reconnect con _conn_params viejos sin
       re-evaluar el tunel, SQL_ASCII muestra bytes como repr
+
+2026-12-10
+===================
+- [x] Puesta al dia con upstream: sin merges desde el 28/11; nuestros PRs sin cambios (#1649 y #1657
+      ready, el resto draft). Nuevo #1672/#1673 (\ef con firma), reproducido en el fork contra PG 18.
+      CI del fork verde (4b3e43a7 y el CodeQL programado del 08/12)
 
 2026-12-03
 ===================
