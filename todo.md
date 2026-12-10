@@ -2,10 +2,6 @@ Upcoming
 ==============
 
 ### UPSTREAM AL 2026-12-10 (original/main sigue en 8b3b281f, nada mergeado desde el 28/11)
-- [ ] #1672/#1673 (Boulea7): `\ef` con firma para funciones sobrecargadas (regprocedure si termina en
-      `)`, spec entero en vez de `split()[1]`, AmbiguousFunction visible). El fork tiene el bug:
-      `public.example(integer)` y el nombre ambiguo dan "does not exist". Traer cuando mergeen
-      (en el fork function_definition tiene el except de #1392: el re-raise va antes)
 - [ ] #1608 (Ctrl-U/Ctrl-Y en vi): un tercero explico que en vi se pega con Esc + p; nada nuestro
 
 ### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
@@ -389,6 +385,11 @@ Upcoming
 - [x] Puesta al dia con upstream: sin merges desde el 28/11; nuestros PRs sin cambios (#1649 y #1657
       ready, el resto draft). Nuevo #1672/#1673 (\ef con firma), reproducido en el fork contra PG 18.
       CI del fork verde (4b3e43a7 y el CodeQL programado del 08/12)
+- [x] #1673 traido al fork (Diego: "dale al 1673"), con su autor: `\ef` elige la sobrecarga por firma
+      (regprocedure), el nombre ambiguo muestra el error de PG. Conflicto en function_definition: el
+      re-raise de AmbiguousFunction va antes del except de #1392. El test nuevo falla sin el fix;
+      suite contra PG 18: 4104 passed, 0 skipped, 1 xfailed; mypy y ruff 0.17.6 limpios. E2E con
+      pexpect y editor falso: cada firma abre su sobrecarga, el ambiguo da "more than one function named"
 
 2026-12-03
 ===================
