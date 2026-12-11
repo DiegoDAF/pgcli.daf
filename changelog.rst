@@ -30,6 +30,10 @@ Bug fixes:
   ``\ef public.example(text, double precision)`` opened nothing, and an
   ambiguous bare name said the function did not exist instead of PostgreSQL's
   "more than one function named" (upstream #1673, by Boulea7).
+* ``row_limit`` applies to a ``with ... select`` and to a ``select`` over a
+  subquery: the ``WITH`` was not taken as a ``SELECT``, and a ``LIMIT`` inside
+  a subquery turned the limit off for the outer query (upstream #1675, by
+  Manoj Kumar).
 
 Internal:
 ---------
