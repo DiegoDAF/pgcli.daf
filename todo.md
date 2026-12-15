@@ -3,9 +3,6 @@ Upcoming
 
 ### UPSTREAM AL 2026-12-10 (original/main sigue en 8b3b281f, nada mergeado desde el 28/11)
 - [ ] #1608 (Ctrl-U/Ctrl-Y en vi): un tercero explico que en vi se pega con Esc + p; nada nuestro
-- [ ] Candidato a traer: #1675 (row_limit con CTE y subqueries). El fork tiene el mismo codigo:
-      `with ... select` no se limita (is_select mira la primera palabra) y un LIMIT interno (subquery)
-      apaga el limite del query de afuera (_has_limit usa flatten). Chico y con tests
 
 ### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
 - [ ] Comentario de #1667 reescrito el 10/12 con la reproduccion real (locale ASCII), sin publicar
@@ -20,7 +17,6 @@ Upcoming
       features; Diego decide). #1663 (SSL de pg_service.conf): el fork ya pasa todos los params (#1474)
 
 ### UPSTREAM AL 2026-11-10
-- [ ] #1658 (service files como libpq, tercero): sumo nuestras dos sugerencias. Traer cuando mergeen
 
 ### WINDOWS CI EN UPSTREAM (2026-11-04)
 - [ ] dbcli/pgcli#1657 en DRAFT (rama upstream/windows-unit-tests, bcee5e32 + b1901849 sobre original/main
@@ -396,6 +392,11 @@ Upcoming
 - [x] CI de upstream: #1651 (12b6f072) verde 7/7 -> READY el 15/12. #1657 (ba9d3011) rojo en 3.12: ahora
       fallo el propio `apt-get update` porque packages.microsoft.com respondio 403 ("no longer signed").
       Transitorio del runner; no podemos relanzarlo (solo un maintainer). Windows paso
+- [x] Traidos al fork (Diego: "1675 y 1658"): #1675 c6f5cf14 (row_limit con CTE y subqueries; 5 tests
+      fallan sin el fix) y #1658 9d4b4c0b (service files como libpq: archivo del usuario, %APPDATA% en
+      Windows, y despues $PGSYSCONFDIR/pg_service.conf sin punto; adaptado al parser literal del fork,
+      4 de los 6 tests fallan sin el fix). Suite 4129 passed, 0 skipped; mypy y ruff 0.17.6 limpios. E2E:
+      un servicio que solo esta en $PGSYSCONFDIR/pg_service.conf conecta al PG 18 de pruebas
 
 2026-12-10
 ===================
