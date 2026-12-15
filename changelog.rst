@@ -37,6 +37,9 @@ Internal:
 * Development guide: a "Before Opening a Pull Request" section asks to look
   for existing issues and PRs first, with a matching item in the pull request
   checklist (upstream #1666).
+* Upstream merged #1674 (``apt-get update`` before installing pgbouncer in CI,
+  which the fork already did) and #1636 (``COPY ... TO STDOUT``/``FROM STDIN``
+  ended cleanly, the fork's ``_end_stray_copy`` already did the same).
 
 4.7.5 (2026-11-24) - upstream: 4.7.1
 ====================================
