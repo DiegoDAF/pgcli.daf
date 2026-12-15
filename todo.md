@@ -380,6 +380,17 @@ Upcoming
       fuga de conexion en modo 2-conexiones), auto-reconnect con _conn_params viejos sin
       re-evaluar el tunel, SQL_ASCII muestra bytes como repr
 
+2026-12-15
+===================
+- [x] #1674 (apt-get update en CI) MERGEADO por Irina el 15/12 (6018e27e, autores limpios). Tambien
+      mergeo #1636 (COPY, 757d0011). #1638 lo cerro su autor
+- [x] Fork: merge de upstream 757d0011 (c14c92c9). Conflicto en pgexecute: queda el codigo del fork
+      (`_end_stray_copy`, mismo enfoque que #1636), se saco el `_end_copy` duplicado que el auto-merge
+      metia; el test nuevo de #1636 esperaba el 42 alineado a la izquierda, el fork lo alinea a la
+      derecha como psql. Suite 4112 passed, 0 skipped; mypy y ruff 0.17.6 limpios
+- [x] #1651 y #1657 re-sincronizados con 757d0011 (12b6f072 y ba9d3011, sin conflictos, autores
+      limpios). Suite de upstream en cada rama: 2828 y 2821 passed
+
 2026-12-10
 ===================
 - [x] Puesta al dia con upstream: sin merges desde el 28/11; nuestros PRs sin cambios (#1649 y #1657
@@ -401,10 +412,6 @@ Upcoming
       404 en libevent (imagen ubuntu-26.04 20261129, listas de apt viejas; upstream hace `apt install`
       sin `apt-get update`). Mismo caso que el fork en octubre; la rama `upstream/ci-apt-update`
       (9dcaecb3, una linea) mergea limpio con main. En octubre Diego dijo "nada a upstream": preguntar
-- [x] Diego: "si, manda el pr de una linea". dbcli/pgcli#1674 (DRAFT) desde `upstream/ci-apt-update`,
-      rehecha sobre original/main 8b3b281f (e6de86c9: `apt-get update` + entrada Internal en el changelog),
-      autores limpios. CI verde 7/7 (e6de86c9) -> READY el 10/12. Cuando mergeen: re-sincronizar
-      #1651/#1657 (su CI usa el ci.yml de su propia rama), #1651 a ready y mandar los mensajes
 
 2026-12-03
 ===================
