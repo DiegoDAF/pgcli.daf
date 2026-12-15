@@ -34,6 +34,11 @@ Bug fixes:
   subquery: the ``WITH`` was not taken as a ``SELECT``, and a ``LIMIT`` inside
   a subquery turned the limit off for the outer query (upstream #1675, by
   Manoj Kumar).
+* Service files are looked up like libpq: the per-user file first
+  (``%APPDATA%\postgresql\.pg_service.conf`` on Windows), then
+  ``$PGSYSCONFDIR/pg_service.conf`` if the service is not there. The fork read
+  ``$PGSYSCONFDIR/.pg_service.conf`` (with a dot) instead of the user's file,
+  and never fell back to the system one (upstream #1658, by Wei-Lun Li).
 
 Internal:
 ---------

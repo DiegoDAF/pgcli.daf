@@ -3073,21 +3073,25 @@ def format_output(title, cur, headers, status, settings, explain_mode=False, fai
     return output
 
 
-def parse_service_info(service):
-    service = service or os.getenv("PGSERVICE")
-    service_file = os.getenv("PGSERVICEFILE")
-    if not service_file:
-        # try ~/.pg_service.conf (if that exists)
-        pgsysconfdir = os.getenv("PGSYSCONFDIR")
-        if platform.system() == "Windows" and pgsysconfdir:
-            service_file = pgsysconfdir + "\\pg_service.conf"
-        elif pgsysconfdir:
-            service_file = os.path.join(pgsysconfdir, ".pg_service.conf")
-        else:
-            service_file = os.path.expanduser("~/.pg_service.conf")
-    if not service or not os.path.exists(service_file):
-        # nothing to do
-        return None, service_file
+def service_file_paths():
+    """Return the service files libpq reads, in order: the per-user file, then the system one."""
+    paths: list[str] = []
+    user_file = os.getenv("PGSERVICEFILE")
+    appdata = os.getenv("APPDATA")
+    sysconfdir = os.getenv("PGSYSCONFDIR")
+    if user_file:
+        paths.append(user_file)
+    elif platform.system() == "Windows":
+        if appdata:
+            paths.append(os.path.join(appdata, "postgresql", ".pg_service.conf"))
+    else:
+        paths.append(os.path.expanduser("~/.pg_service.conf"))
+    if sysconfdir:
+        paths.append(os.path.join(sysconfdir, "pg_service.conf"))
+    return paths
+
+
+def _read_service_file(service_file):
     with open(service_file, newline="") as f:
         skipped_lines = skip_initial_comment(f)
         # libpq takes everything after the "=" literally: "#" only starts a
@@ -3113,11 +3117,23 @@ def parse_service_info(service):
             errors = getattr(err, "errors", None)
             line_number = errors[0][0] if errors else 0
             raise ParseError(str(err), line_number=line_number) from err
-    if service not in service_file_config:
-        return None, service_file
-    service_conf = dict(service_file_config[service])
-    _warn_on_inline_comments(service, service_conf, service_file)
-    return service_conf, service_file
+    return service_file_config
+
+
+def parse_service_info(service):
+    service = service or os.getenv("PGSERVICE")
+    # Like libpq: the per-user file first, then the system one if the service
+    # is not in it (upstream #1658).
+    service_files = service_file_paths()
+    for service_file in service_files:
+        if not service or not os.path.exists(service_file):
+            continue
+        service_file_config = _read_service_file(service_file)
+        if service in service_file_config:
+            service_conf = dict(service_file_config[service])
+            _warn_on_inline_comments(service, service_conf, service_file)
+            return service_conf, service_file
+    return None, " or ".join(service_files) or "any service file"
 
 
 def _warn_on_inline_comments(service, service_conf, service_file):
