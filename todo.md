@@ -3,6 +3,9 @@ Upcoming
 
 ### UPSTREAM AL 2026-12-10 (original/main sigue en 8b3b281f, nada mergeado desde el 28/11)
 - [ ] #1608 (Ctrl-U/Ctrl-Y en vi): un tercero explico que en vi se pega con Esc + p; nada nuestro
+- [ ] Candidato a traer: #1675 (row_limit con CTE y subqueries). El fork tiene el mismo codigo:
+      `with ... select` no se limita (is_select mira la primera palabra) y un LIMIT interno (subquery)
+      apaga el limite del query de afuera (_has_limit usa flatten). Chico y con tests
 
 ### UPSTREAM AL 2026-12-03 (original/main 8b3b281f, mergeado en el fork 1480f733)
 - [ ] Comentario de #1667 reescrito el 10/12 con la reproduccion real (locale ASCII), sin publicar
@@ -390,6 +393,9 @@ Upcoming
       derecha como psql. Suite 4112 passed, 0 skipped; mypy y ruff 0.17.6 limpios
 - [x] #1651 y #1657 re-sincronizados con 757d0011 (12b6f072 y ba9d3011, sin conflictos, autores
       limpios). Suite de upstream en cada rama: 2828 y 2821 passed
+- [x] CI de upstream: #1651 (12b6f072) verde 7/7 -> READY el 15/12. #1657 (ba9d3011) rojo en 3.12: ahora
+      fallo el propio `apt-get update` porque packages.microsoft.com respondio 403 ("no longer signed").
+      Transitorio del runner; no podemos relanzarlo (solo un maintainer). Windows paso
 
 2026-12-10
 ===================
