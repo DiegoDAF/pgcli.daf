@@ -49,6 +49,8 @@ Internal:
 * Upstream merged #1674 (``apt-get update`` before installing pgbouncer in CI,
   which the fork already did) and #1636 (``COPY ... TO STDOUT``/``FROM STDIN``
   ended cleanly, the fork's ``_end_stray_copy`` already did the same).
+* Python 3.10 is no longer supported and 3.15 is: ``requires-python`` is
+  ``>=3.11`` and CI runs 3.11 to 3.15 (upstream #1676).
 
 4.7.5 (2026-11-24) - upstream: 4.7.1
 ====================================
