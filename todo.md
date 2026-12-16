@@ -386,7 +386,8 @@ Upcoming
       #1498 (docs de Debian): un tercero abrio dbcli/pgcli.com#79, nada nuestro
 - [x] Fork: merge de upstream 67bb260d (749d9af0). Conflicto en ci.yml: matriz 3.11 a 3.15 con el Postgres
       16 del fork y el job 3.14 contra 18; publish.yml sigue borrado. Changelog en Internal. Suite 4129
-      passed, 0 skipped; mypy, ruff 0.17.6 y rest limpios
+      passed, 0 skipped; mypy, ruff 0.17.6 y rest limpios. CI del fork en f2a54344 verde: 3.11 a 3.15,
+      3.14 contra 18, Windows y CodeQL
 
 2026-12-15
 ===================
