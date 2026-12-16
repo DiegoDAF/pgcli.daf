@@ -391,6 +391,15 @@ Upcoming
 - [x] #1651 y #1657 re-sincronizados con 67bb260d (Diego: solo el resync, sin mensajes): 6475008b y
       7bb7ffa7, sin conflictos, autores limpios. Suite de upstream en cada rama: 2828 y 2821 passed.
       CI de upstream verde en las dos (3.11 a 3.15, CodeQL; #1657 tambien Windows): se fue el rojo de 3.12
+- [x] Barrido de PRs abiertos para traer antes del release: nuevos sin evaluar #1670 (WITH RECURSIVE no
+      se reconoce como CTE) y #1671 (lista de columnas declarada de la CTE), adityajai119, chicos. Los dos
+      bugs se reproducen en el fork; aplicados juntos en un worktree aparte, `WITH RECURSIVE t(n)` da ('n',)
+      y los tests de completion pasan (435). `AS MATERIALIZED` tampoco se reconoce, ya en main (no es de ellos)
+- [x] Traidos al fork (Diego: "traiga nomas"): #1670 4e73b4cc y #1671 48208e72 (autor adityajai119,
+      cherry-pick -x; changelog y AUTHORS resueltos a mano con el nuestro). Cada test nuevo falla sin su
+      fix. Suite 4131 passed, 0 skipped; mypy, ruff 0.17.6 y rest limpios. E2E con PGCompleter, cursor
+      antes de `from t`: `with recursive t(n)` ofrece n (antes nada), `with t(a, b) as (select ... x, y)`
+      ofrece a, b (antes x, y)
 
 2026-12-15
 ===================
