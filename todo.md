@@ -408,6 +408,8 @@ Upcoming
 - [x] CI del fork contra Postgres 15, 17 y 19 (Diego: "agreguemos pg 17 y 19, 15 tambien"): tres jobs
       3.14 mas, junto al de 18; los 3.11 a 3.15 siguen contra 16. Antes, suite local contra 15.18
       (contenedor descartable): 4131 passed, 0 skipped
+      CI del fork en d8482542 verde: los 10 jobs (3.11 a 3.15 contra 16; 3.14 contra 15, 17, 18 y 19,
+      unit + behave), Windows y CodeQL
 
 2026-12-15
 ===================
