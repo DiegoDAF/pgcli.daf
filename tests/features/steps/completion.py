@@ -34,10 +34,15 @@ def step_create_completion_tables(context):
         cur.execute("insert into behave_orders values (1)")
     cn.close()
     context.cli.sendline("\\refresh")
-    wrappers.expect_exact(context, "Auto-completion refresh started in the background.", timeout=10)
+    # "restarted" when the refresh from startup is still running.
+    wrappers.expect_exact(
+        context,
+        ["Auto-completion refresh started in the background.", "Auto-completion refresh restarted."],
+        timeout=10,
+    )
     wrappers.wait_prompt(context)
     # The refresh runs in a background thread; give it time to load the tables.
-    time.sleep(2)
+    time.sleep(3)
 
 
 @when('we complete with tab at the bar in "{query}"')
