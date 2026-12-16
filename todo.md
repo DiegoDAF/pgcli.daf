@@ -400,6 +400,7 @@ Upcoming
       fix. Suite 4131 passed, 0 skipped; mypy, ruff 0.17.6 y rest limpios. E2E con PGCompleter, cursor
       antes de `from t`: `with recursive t(n)` ofrece n (antes nada), `with t(a, b) as (select ... x, y)`
       ofrece a, b (antes x, y)
+      CI del fork en fa24a2dd verde: 3.11 a 3.15, 3.14 contra 18, Windows y CodeQL
 
 2026-12-15
 ===================
