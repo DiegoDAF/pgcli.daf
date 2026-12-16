@@ -405,6 +405,9 @@ Upcoming
       (masdeli 3.13). Postgres: CI cubre 16 y 18; local, suite pytest contra 17 (initdb descartable) y
       contra 19.0 (contenedor postgres:19 descartable): 4131 passed, 0 skipped en las dos. Humo del CLI
       contra 19 (-l, \dt, \d, \df, \du, explain, arrays, numeric) sin errores. Behave solo corre en CI
+- [x] CI del fork contra Postgres 15, 17 y 19 (Diego: "agreguemos pg 17 y 19, 15 tambien"): tres jobs
+      3.14 mas, junto al de 18; los 3.11 a 3.15 siguen contra 16. Antes, suite local contra 15.18
+      (contenedor descartable): 4131 passed, 0 skipped
 
 2026-12-15
 ===================

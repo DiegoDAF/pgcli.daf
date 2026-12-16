@@ -20,11 +20,17 @@ jobs:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         postgres: ["16"]
         include:
-          # The servers this fork works against are 17 and 18: one job on the
-          # newest server catches the differences (restrict keys, EXPLAIN
-          # fields) that the 16 image cannot show.
+          # One job per other server version, 15 to 19: each catches the
+          # differences (restrict keys, EXPLAIN fields, catalog columns) that
+          # the 16 image cannot show.
+          - python-version: "3.14"
+            postgres: "15"
+          - python-version: "3.14"
+            postgres: "17"
           - python-version: "3.14"
             postgres: "18"
+          - python-version: "3.14"
+            postgres: "19"
 
     services:
       postgres:

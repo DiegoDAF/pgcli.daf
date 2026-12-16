@@ -57,6 +57,8 @@ Internal:
   ended cleanly, the fork's ``_end_stray_copy`` already did the same).
 * Python 3.10 is no longer supported and 3.15 is: ``requires-python`` is
   ``>=3.11`` and CI runs 3.11 to 3.15 (upstream #1676).
+* CI also runs the unit and integration tests against PostgreSQL 15, 17 and
+  19, besides 16 and 18.
 
 4.7.5 (2026-11-24) - upstream: 4.7.1
 ====================================
