@@ -379,6 +379,15 @@ Upcoming
       fuga de conexion en modo 2-conexiones), auto-reconnect con _conn_params viejos sin
       re-evaluar el tunel, SQL_ASCII muestra bytes como repr
 
+2026-12-16
+===================
+- [x] Upstream mergeo #1676 (Irina: saca Python 3.10, suma 3.15; 67bb260d, CI verde 3.11 a 3.15). Sin otros
+      merges. #1675: Irina le agradecio al autor, sigue abierto. #1642 (\crosstabview) solo mergeo main.
+      #1498 (docs de Debian): un tercero abrio dbcli/pgcli.com#79, nada nuestro
+- [x] Fork: merge de upstream 67bb260d (749d9af0). Conflicto en ci.yml: matriz 3.11 a 3.15 con el Postgres
+      16 del fork y el job 3.14 contra 18; publish.yml sigue borrado. Changelog en Internal. Suite 4129
+      passed, 0 skipped; mypy, ruff 0.17.6 y rest limpios
+
 2026-12-15
 ===================
 - [x] #1674 (apt-get update en CI) MERGEADO por Irina el 15/12 (6018e27e, autores limpios). Tambien
