@@ -16,7 +16,7 @@ does (auto-completion, syntax highlighting, pretty tables), plus SSH tunnels,
 psql-style scripting, dump wrappers, named-query libraries and a set of safety
 rails, built by a DBA who lives in it all day.
 
-Tracks upstream **4.7.1**. Latest release: **4.7.4**
+Tracks upstream **4.7.1**. Latest release: **4.7.6**
 (`releases <https://github.com/DiegoDAF/pgcli.daf/releases>`_). Fixes that
 make sense for everyone are sent upstream as small PRs.
 
@@ -35,13 +35,14 @@ included). Get uv first if you do not have it
 
     curl -LsSf https://astral.sh/uv/install.sh | sh
 
-Then pgcli.daf, from the release wheel or straight from the tag:
+Then pgcli.daf, from the release wheel or straight from the tag. It needs
+Python 3.11 or newer; uv downloads one if the system has none:
 
 ::
 
-    uv tool install "pgcli[sshtunnel,keyring] @ https://github.com/DiegoDAF/pgcli.daf/releases/download/v4.7.4/pgcli-4.7.4-py3-none-any.whl"
+    uv tool install "pgcli[sshtunnel,keyring] @ https://github.com/DiegoDAF/pgcli.daf/releases/download/v4.7.6/pgcli-4.7.6-py3-none-any.whl"
 
-    uv tool install "pgcli[sshtunnel,keyring] @ git+https://github.com/DiegoDAF/pgcli.daf@v4.7.4"
+    uv tool install "pgcli[sshtunnel,keyring] @ git+https://github.com/DiegoDAF/pgcli.daf@v4.7.6"
 
 To upgrade, run the same command for the new version with
 ``--force --reinstall`` (without ``--reinstall`` the dependencies stay old).
@@ -198,8 +199,8 @@ in place. ``\?`` inside pgcli lists the commands.
 Versions
 --------
 
-``<upstream major.minor>.<our patch>``: 4.7.4 is upstream 4.7 plus our patch
-level 4. See the `changelog <changelog.rst>`_.
+``<upstream major.minor>.<our patch>``: 4.7.6 is upstream 4.7 plus our patch
+level 6. See the `changelog <changelog.rst>`_.
 
 Thanks
 ------

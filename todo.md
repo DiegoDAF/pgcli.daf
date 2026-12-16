@@ -427,7 +427,13 @@ Upcoming
 - [x] CI del fork en 75fb9784 verde: los 10 jobs (77 escenarios behave en 15 y 19, los nuevos incluidos),
       Windows y CodeQL
 - [x] 4.7.6 preparada: bump reaplicado (db113153, local), suite 4131 passed, wheel construido e instalado en t
-      (codigo 9bdc899ed69d9999), humo contra dev OK. FALTA el "publicalo" de Diego (tag, push, GitHub release)
+      (codigo 9bdc899ed69d9999), humo contra dev OK
+- [x] 4.7.6 instalada en lm1, lm2, beta y d (Diego: "instalala en todas las compus mias"): las cinco con 9bdc899ed69d9999
+- [x] 4.7.6 PUBLICADA (Diego: "subi el release al fork"): tag anotado v4.7.6 sobre db113153, push de main (cf67ea93)
+      y del tag, GitHub release "pgcli.daf 4.7.6" con el wheel (asset verificado identico, sha256 aa5d5c0c...)
+- [x] README de la home actualizado a 4.7.6 (seguia en 4.7.4: la 4.7.5 salio sin tocarlo): latest release, URLs de
+      `uv tool install` (wheel y tag) y ejemplo de Versions, mas el piso de Python 3.11. URL del wheel: 200 y sha256
+      correcto. Regla nueva (Diego): cada release actualiza el README; anotada en CLAUDE.md (paso 10) y en memoria
 
 2026-12-15
 ===================
