@@ -421,6 +421,9 @@ Upcoming
       y fallan contra v4.7.5 (doble Ctrl-C: 3/3 y 3/3; el log de v4.7.5 dice "closing connection" y la
       query sigue active). Ojo: el harness lanza `python -c` con cwd en el repo, asi que para probar otro
       codigo hay que copiar tests/features al worktree. Behave completo: 76 passed, 9 skipped
+- [x] CI de cb9f98cf rojo en 3.14/17 (el resto cancelado por fail-fast): el escenario de FROM con comas
+      esperaba "refresh started" y salio "refresh restarted" (el refresh del arranque seguia corriendo).
+      Fix 75fb9784: acepta los dos mensajes, como specials, y espera 3 s al refresh
 
 2026-12-15
 ===================
