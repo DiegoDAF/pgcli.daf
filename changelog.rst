@@ -59,6 +59,12 @@ Internal:
   ``>=3.11`` and CI runs 3.11 to 3.15 (upstream #1676).
 * CI also runs the unit and integration tests against PostgreSQL 15, 17 and
   19, besides 16 and 18.
+* Integration (behave) scenarios for the bug fixes above: arrays,
+  ``sql-insert``/``sql-update`` quoting, ``row_limit`` with CTEs and
+  subqueries, service files, the UTF-8 log, ``\ef`` by signature, completion
+  in CTEs and comma-separated ``FROM`` lists, and two quick Ctrl-C (through a
+  TCP proxy that holds the cancel, so the second interrupt lands inside it).
+  Each one fails without its fix.
 
 4.7.5 (2026-11-24) - upstream: 4.7.1
 ====================================

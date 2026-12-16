@@ -47,6 +47,15 @@ Feature: run the cli,
       when we check for any non-idle sleep queries
       then we don't see any non-idle sleep queries
 
+  Scenario: two quick ctrl + c cancel the query on the server
+     When we run dbcli through a proxy that can hold new connections
+      and we send sleep query
+      and we press ctrl + c twice while the cancel is held
+      and we wait for prompt
+      and we check for any non-idle sleep queries
+      then we don't see any non-idle sleep queries
+      when we stop the proxy
+
   Scenario: list databases
       When we list databases
       then we see list of databases
