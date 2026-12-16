@@ -424,6 +424,10 @@ Upcoming
 - [x] CI de cb9f98cf rojo en 3.14/17 (el resto cancelado por fail-fast): el escenario de FROM con comas
       esperaba "refresh started" y salio "refresh restarted" (el refresh del arranque seguia corriendo).
       Fix 75fb9784: acepta los dos mensajes, como specials, y espera 3 s al refresh
+- [x] CI del fork en 75fb9784 verde: los 10 jobs (77 escenarios behave en 15 y 19, los nuevos incluidos),
+      Windows y CodeQL
+- [x] 4.7.6 preparada: bump reaplicado (db113153, local), suite 4131 passed, wheel construido e instalado en t
+      (codigo 9bdc899ed69d9999), humo contra dev OK. FALTA el "publicalo" de Diego (tag, push, GitHub release)
 
 2026-12-15
 ===================
