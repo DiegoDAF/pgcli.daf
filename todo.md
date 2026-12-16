@@ -410,6 +410,17 @@ Upcoming
       (contenedor descartable): 4131 passed, 0 skipped
       CI del fork en d8482542 verde: los 10 jobs (3.11 a 3.15 contra 16; 3.14 contra 15, 17, 18 y 19,
       unit + behave), Windows y CodeQL
+- [x] Release 4.7.6 pedida (Diego: "saque release nomas"); frenada para sumar behave (Diego: "todos los
+      bug fixes ... se agrego su test unitario y de behave?" -> unitarios si, behave ninguno). Bump parqueado
+      en la rama release-4.7.6-bump (eca06cd9), fuera de main
+- [x] Behave para los 12 fixes (fa19b06e): output_formats (arrays, sql-insert/update, row_limit con CTE y
+      subquery), service_files (system file y ~/.pg_service.conf con PGSYSCONFDIR), log_encoding (LC_ALL=C),
+      edit_function (\ef por firma y nombre ambiguo, con ex), completion (Tab en with recursive, columnas
+      declaradas, FROM con comas en mayusculas) y doble Ctrl-C a traves de un proxy TCP que demora el cancel
+      (sin proxy el bug no se reproduce: el cancel local dura <1 ms). Los 14 escenarios pasan con los fixes
+      y fallan contra v4.7.5 (doble Ctrl-C: 3/3 y 3/3; el log de v4.7.5 dice "closing connection" y la
+      query sigue active). Ojo: el harness lanza `python -c` con cwd en el repo, asi que para probar otro
+      codigo hay que copiar tests/features al worktree. Behave completo: 76 passed, 9 skipped
 
 2026-12-15
 ===================
