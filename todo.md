@@ -388,6 +388,9 @@ Upcoming
       16 del fork y el job 3.14 contra 18; publish.yml sigue borrado. Changelog en Internal. Suite 4129
       passed, 0 skipped; mypy, ruff 0.17.6 y rest limpios. CI del fork en f2a54344 verde: 3.11 a 3.15,
       3.14 contra 18, Windows y CodeQL
+- [x] #1651 y #1657 re-sincronizados con 67bb260d (Diego: solo el resync, sin mensajes): 6475008b y
+      7bb7ffa7, sin conflictos, autores limpios. Suite de upstream en cada rama: 2828 y 2821 passed.
+      CI de upstream verde en las dos (3.11 a 3.15, CodeQL; #1657 tambien Windows): se fue el rojo de 3.12
 
 2026-12-15
 ===================
