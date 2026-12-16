@@ -401,6 +401,10 @@ Upcoming
       antes de `from t`: `with recursive t(n)` ofrece n (antes nada), `with t(a, b) as (select ... x, y)`
       ofrece a, b (antes x, y)
       CI del fork en fa24a2dd verde: 3.11 a 3.15, 3.14 contra 18, Windows y CodeQL
+- [x] Versiones (Diego: "estamos bien con todas?"): Python, CI 3.11 a 3.15 verde y las maquinas en 3.12
+      (masdeli 3.13). Postgres: CI cubre 16 y 18; local, suite pytest contra 17 (initdb descartable) y
+      contra 19.0 (contenedor postgres:19 descartable): 4131 passed, 0 skipped en las dos. Humo del CLI
+      contra 19 (-l, \dt, \d, \df, \du, explain, arrays, numeric) sin errores. Behave solo corre en CI
 
 2026-12-15
 ===================
