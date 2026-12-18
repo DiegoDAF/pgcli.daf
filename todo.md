@@ -379,6 +379,15 @@ Upcoming
       fuga de conexion en modo 2-conexiones), auto-reconnect con _conn_params viejos sin
       re-evaluar el tunel, SQL_ASCII muestra bytes como repr
 
+2026-12-18
+===================
+- [x] CI de la release (cf67ea93) y del README (2c15be9c) verdes: 10 jobs, Windows y CodeQL en los dos
+- [x] Upstream: #1677/#1678 (PohpeDJH) `-t` con numeric/float tiraba IndexError (align_decimals despierto por
+      cli_helpers >= 2.15.3); Irina mergeo #1678 (9df52128): conserva los headers hasta despues de los
+      preprocessors. El fork NO lo tiene (a4ccce28 saco align_decimals en 4.7.4): repro del issue, -t en vivo y la
+      4.7.6 instalada, sin error. En upstream sigue el csv con padding (`" 1.5"`). En el fork, -t deja los
+      numeros alineados a la izquierda (psql los alinea a la derecha)
+
 2026-12-16
 ===================
 - [x] Upstream mergeo #1676 (Irina: saca Python 3.10, suma 3.15; 67bb260d, CI verde 3.11 a 3.15). Sin otros
