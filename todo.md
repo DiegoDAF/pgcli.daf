@@ -385,8 +385,15 @@ Upcoming
 - [x] Upstream: #1677/#1678 (PohpeDJH) `-t` con numeric/float tiraba IndexError (align_decimals despierto por
       cli_helpers >= 2.15.3); Irina mergeo #1678 (9df52128): conserva los headers hasta despues de los
       preprocessors. El fork NO lo tiene (a4ccce28 saco align_decimals en 4.7.4): repro del issue, -t en vivo y la
-      4.7.6 instalada, sin error. En upstream sigue el csv con padding (`" 1.5"`). En el fork, -t deja los
-      numeros alineados a la izquierda (psql los alinea a la derecha)
+      4.7.6 instalada, sin error. En upstream sigue el csv con padding (`" 1.5"`)
+- [x] Corregido: con -t el fork YA alinea los numeros a la derecha en vivo (`9990  1125.0  22.5`). Lo de "a la
+      izquierda" salio de probar format_output con filas sueltas, sin cursor ni tipos. No hay nada que arreglar
+- [x] Fork: merge de upstream 9df52128 (bb9d8428, Diego: "si a los 3"). main.py queda como estaba (sin
+      align_decimals desde 4.7.4, -t ya vacia los headers antes; el test del caso ya existia),
+      tests/test_tuples_only.py sigue borrado, AUTHORS suma PohpeDJH, changelog en una seccion Upcoming nueva.
+      Suite 4131 passed; ruff, mypy y rest limpios
+- [x] Issue del csv con padding en upstream: reproducido en vivo en main 9df52128 (`" 1.5"`, `" 3.5"`), con
+      cli_helpers 2.15.2 sale limpio y con 2.15.3 no. Borrador mostrado a Diego, SIN publicar (pidio verlo antes)
 
 2026-12-16
 ===================
