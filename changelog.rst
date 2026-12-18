@@ -1,3 +1,14 @@
+Upcoming
+========
+
+Internal:
+---------
+
+* Upstream merged #1678 (``-t``/``--tuples-only`` failed with ``IndexError``
+  on ``numeric`` and ``float`` columns, by PohpeDJH). The fork has not had
+  that bug since 4.7.4, when numbers stopped going through ``align_decimals``
+  and were right-aligned like psql, so its code stays as it was.
+
 4.7.6 (2026-12-16) - upstream: 4.7.1
 ====================================
 
